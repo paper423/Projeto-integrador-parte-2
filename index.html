@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Central de Utilidades: ferramentas simples para cálculos do cotidiano.">
+    <title>Central de Utilidades</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+    <header class="topbar">
+        <a class="brand" href="#" aria-label="Central de Utilidades - início">
+         
+            <span>Central <strong>de Utilidades</strong></span>
+        </a>
+        <span class="topbar-label">PROJETO INTEGRADOR · JAVASCRIPT</span>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="hero-content">
+                <span class="eyebrow">FERRAMENTAS PARA O DIA A DIA</span>
+                <h1>Simplifique seus<br><span>cálculos cotidianos.</span></h1>
+                <p>Uma central de ferramentas práticas para ajudar você a calcular descontos, parcelas, investimentos e dividir despesas.</p>
+                <div class="hero-note">
+                    <span class="status-dot"></span>
+                    Escolha uma ferramenta abaixo para iniciar seus cálculos.
+                </div>
+            </div>
+            <div class="hero-art" aria-hidden="true">
+                <div class="orb orb-one"></div>
+                <div class="orb orb-two"></div>
+                <div class="calculator">
+                    <div class="calc-top"><i></i><i></i><i></i></div>
+                    <div class="calc-screen">123.45</div>
+                    <div class="calc-grid">
+                        <b></b><b></b><b></b><b class="accent"></b>
+                        <b></b><b></b><b></b><b class="accent"></b>
+                        <b></b><b></b><b></b><b class="accent"></b>
+                        <b class="wide"></b><b class="accent"></b>
+                    </div>
+                </div>
+                <div class="floating-chip chip-percent">%</div>
+                <div class="floating-chip chip-plus">＋</div>
+            </div>
+        </section>
+
+        <section class="tools-section" aria-labelledby="tools-title">
+            <div class="section-heading">
+                <div>
+                    <span class="eyebrow">O QUE VOCÊ PRECISA?</span>
+                    <h2 id="tools-title">Suas ferramentas</h2>
+                </div>
+                <span class="section-count">04 FUNCIONALIDADES</span>
+            </div>
+
+            <div class="tools-grid">
+                <article class="tool-card blue">
+                    <div class="tool-icon">%</div>
+                    <div class="tool-number">01 / FINANÇAS</div>
+                    <h3>Calculadora de descontos</h3>
+                    <p>Descubra quanto você economiza e qual será o preço final de um produto.</p>
+                    <span class="tool-tag">Preço final · Economia</span>
+                    <button class="tool-button" type="button" data-ferramenta="1">Abrir calculadora</button>
+                </article>
+
+                <article class="tool-card green">
+                    <div class="tool-icon">▤</div>
+                    <div class="tool-number">02 / COMPRAS</div>
+                    <h3>Calculadora de parcelas</h3>
+                    <p>Calcule o valor de cada parcela de uma compra sem cobrança de juros.</p>
+                    <span class="tool-tag">Parcelamento sem juros</span>
+                    <button class="tool-button" type="button" data-ferramenta="2">Calcular parcelas</button>
+                </article>
+
+                <article class="tool-card purple">
+                    <div class="tool-icon">↗</div>
+                    <div class="tool-number">03 / PLANEJAMENTO</div>
+                    <h3>Simulador de investimentos</h3>
+                    <p>Acompanhe a evolução de um investimento com aportes mensais e rendimento.</p>
+                    <span class="tool-tag">Projeção mensal</span>
+                    <button class="tool-button" type="button" data-ferramenta="3">Simular investimento</button>
+                </article>
+
+                <article class="tool-card orange featured">
+                    <div class="tool-icon">⇄</div>
+                    <div class="tool-number">04 / COMPARTILHAMENTO</div>
+                    <h3>Divisor de despesas</h3>
+                    <p>Cadastre várias despesas, confira o total e descubra quanto cada pessoa deverá pagar.</p>
+                    <span class="tool-tag">Arrays · Objetos · Funções</span>
+                    <button class="tool-button" type="button" data-ferramenta="4">Dividir despesas</button>
+                </article>
+            </div>
+        </section>
+
+        <section class="how-section">
+            <div class="how-icon">⌘</div>
+            <div>
+                <h2>Como utilizar</h2>
+                <p>Escolha uma ferramenta nos cartões acima. Os dados e resultados serão solicitados em janelas de interação do JavaScript.</p>
+            </div>
+        </section>
+    </main>
+
+
+</body>
+</html>
