@@ -10,22 +10,25 @@
 </head>
 <body>
     <header class="topbar">
-        <a class="brand" href="#" aria-label="Central de Utilidades - início">
-         
+        <a class="brand" href="#inicio" aria-label="Central de Utilidades - início">
             <span>Central <strong>de Utilidades</strong></span>
         </a>
-        <span class="topbar-label">PROJETO INTEGRADOR · JAVASCRIPT</span>
+        <nav class="topbar-nav" aria-label="Navegação principal">
+            <a class="active" href="#inicio">Início</a>
+            <a href="#calculadoras">Ferramentas</a>
+            <a href="#tools">Explorar</a>
+        </nav>
     </header>
 
     <main>
-        <section class="hero">
+        <section class="hero" id="inicio">
             <div class="hero-content">
-                <span class="eyebrow">FERRAMENTAS PARA O DIA A DIA</span>
-                <h1>Simplifique seus<br><span>cálculos cotidianos.</span></h1>
-                <p>Uma central de ferramentas práticas para ajudar você a calcular descontos, parcelas, investimentos e dividir despesas.</p>
+                <span class="eyebrow">CENTRAL DE UTILIDADES</span>
+                <h1>Você encontra tudo<br><span>para calcular e resolver.</span></h1>
+                <p>Descubra ferramentas práticas para calcular descontos, parcelas, investimentos e dividir despesas.</p>
                 <div class="hero-note">
                     <span class="status-dot"></span>
-                    Escolha uma ferramenta abaixo para iniciar seus cálculos.
+                    Veja seus resultados de forma rápida e fácil.
                 </div>
             </div>
             <div class="hero-art" aria-hidden="true">
@@ -46,13 +49,13 @@
             </div>
         </section>
 
-        <section class="tools-section" aria-labelledby="tools-title">
+        <section class="tools-section" id="tools" aria-labelledby="tools-title">
             <div class="section-heading">
                 <div>
-                    <span class="eyebrow">O QUE VOCÊ PRECISA?</span>
-                    <h2 id="tools-title">Suas ferramentas</h2>
+                    <span class="eyebrow">O QUE VOCÊ QUER CALCULAR?</span>
+                    <h2 id="tools-title">Todas as ferramentas</h2>
                 </div>
-                <span class="section-count">04 FUNCIONALIDADES</span>
+                <span class="section-count">04 FERRAMENTAS</span>
             </div>
 
             <div class="tools-grid">
@@ -94,15 +97,156 @@
             </div>
         </section>
 
+        <section class="workspace" id="calculadoras" aria-labelledby="workspace-title">
+            <div class="workspace-heading">
+                <div>
+                    <span class="eyebrow">CALCULADORAS INTERATIVAS</span>
+                    <h2 id="workspace-title">Preencha os dados</h2>
+                </div>
+                <span class="workspace-status"><i></i> Pronto para calcular</span>
+            </div>
+
+            <div class="workspace-shell">
+                <div class="tool-tabs" role="tablist" aria-label="Ferramentas">
+                    <button class="tool-tab active" type="button" role="tab" aria-selected="true" data-tab="desconto">Desconto</button>
+                    <button class="tool-tab" type="button" role="tab" aria-selected="false" data-tab="parcelas">Parcelas</button>
+                    <button class="tool-tab" type="button" role="tab" aria-selected="false" data-tab="investimento">Investimento</button>
+                    <button class="tool-tab" type="button" role="tab" aria-selected="false" data-tab="despesas">Despesas</button>
+                </div>
+
+                <div class="tool-panel active" id="panel-desconto" role="tabpanel">
+                    <div class="panel-form">
+                        <h3>Calculadora de descontos</h3>
+                        <p>Informe o preço e o percentual para conhecer o valor economizado.</p>
+                        <form id="form-desconto" novalidate>
+                            <label>Preço original (R$)
+                                <input type="number" id="preco-original" min="0" step="0.01" placeholder="Ex.: 250,00">
+                            </label>
+                            <label>Percentual de desconto (%)
+                                <input type="number" id="percentual-desconto" min="0" max="100" step="0.01" placeholder="Ex.: 15">
+                            </label>
+                            <p class="form-error" id="erro-desconto" aria-live="polite"></p>
+                            <button class="submit-button" type="submit">Calcular desconto</button>
+                        </form>
+                    </div>
+                    <div class="result-box" id="resultado-desconto" aria-live="polite">
+                        <span class="result-label">RESULTADO</span>
+                        <div class="result-placeholder">
+                            <span>R$</span>
+                            <p>Os valores calculados aparecerão aqui.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tool-panel" id="panel-parcelas" role="tabpanel" hidden>
+                    <div class="panel-form">
+                        <h3>Calculadora de parcelas</h3>
+                        <p>Divida o valor total em parcelas sem juros.</p>
+                        <form id="form-parcelas" novalidate>
+                            <label>Valor total (R$)
+                                <input type="number" id="valor-parcelas" min="0" step="0.01" placeholder="Ex.: 1200,00">
+                            </label>
+                            <label>Quantidade de parcelas
+                                <input type="number" id="quantidade-parcelas" min="1" step="1" placeholder="Ex.: 12">
+                            </label>
+                            <p class="form-error" id="erro-parcelas" aria-live="polite"></p>
+                            <button class="submit-button" type="submit">Calcular parcelas</button>
+                        </form>
+                    </div>
+                    <div class="result-box" id="resultado-parcelas" aria-live="polite">
+                        <span class="result-label">RESULTADO</span>
+                        <div class="result-placeholder">
+                            <span>▤</span>
+                            <p>O valor de cada parcela aparecerá aqui.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tool-panel" id="panel-investimento" role="tabpanel" hidden>
+                    <div class="panel-form">
+                        <h3>Simulador de investimentos</h3>
+                        <p>Projete o crescimento do saldo com rendimento mensal e aportes.</p>
+                        <form id="form-investimento" novalidate>
+                            <div class="field-grid">
+                                <label>Investimento inicial (R$)
+                                    <input type="number" id="investimento-inicial" min="0" step="0.01" placeholder="Ex.: 1000,00">
+                                </label>
+                                <label>Aporte mensal (R$)
+                                    <input type="number" id="aporte-mensal" min="0" step="0.01" placeholder="Ex.: 200,00">
+                                </label>
+                                <label>Taxa mensal (%)
+                                    <input type="number" id="taxa-mensal" min="0" step="0.01" placeholder="Ex.: 0,8">
+                                </label>
+                                <label>Período (meses)
+                                    <input type="number" id="periodo-meses" min="1" step="1" placeholder="Ex.: 24">
+                                </label>
+                            </div>
+                            <p class="form-error" id="erro-investimento" aria-live="polite"></p>
+                            <button class="submit-button" type="submit">Simular investimento</button>
+                        </form>
+                    </div>
+                    <div class="result-box" id="resultado-investimento" aria-live="polite">
+                        <span class="result-label">RESULTADO</span>
+                        <div class="result-placeholder">
+                            <span>↗</span>
+                            <p>A projeção completa aparecerá aqui.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tool-panel" id="panel-despesas" role="tabpanel" hidden>
+                    <div class="panel-form expense-form">
+                        <h3>Divisor de despesas</h3>
+                        <p>Cadastre as despesas e informe quantas pessoas participarão.</p>
+                        <form id="form-despesa" novalidate>
+                            <div class="field-grid">
+                                <label>Descrição
+                                    <input type="text" id="descricao-despesa" maxlength="60" placeholder="Ex.: Mercado">
+                                </label>
+                                <label>Valor (R$)
+                                    <input type="number" id="valor-despesa" min="0" step="0.01" placeholder="Ex.: 85,50">
+                                </label>
+                            </div>
+                            <p class="form-error" id="erro-despesa" aria-live="polite"></p>
+                            <button class="submit-button secondary" type="submit">Adicionar despesa</button>
+                        </form>
+                        <div class="expense-list-header">
+                            <span>Despesas cadastradas</span>
+                            <span id="qtd-despesas">0 itens</span>
+                        </div>
+                        <ul class="expense-list" id="lista-despesas">
+                            <li class="empty-expense">Nenhuma despesa adicionada.</li>
+                        </ul>
+                    </div>
+                    <div class="result-box expense-result">
+                        <span class="result-label">DIVISÃO</span>
+                        <label class="participants-field">Número de participantes
+                            <input type="number" id="quantidade-participantes" min="1" step="1" value="2">
+                        </label>
+                        <div id="resultado-despesas" aria-live="polite">
+                            <div class="result-placeholder">
+                                <span>⇄</span>
+                                <p>Adicione despesas para atualizar a divisão.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
         <section class="how-section">
             <div class="how-icon">⌘</div>
             <div>
                 <h2>Como utilizar</h2>
-                <p>Escolha uma ferramenta nos cartões acima. Os dados e resultados serão solicitados em janelas de interação do JavaScript.</p>
+                <p>Escolha uma ferramenta nos cartões acima ou use as abas da área interativa para preencher os dados e ver os resultados instantaneamente.</p>
             </div>
         </section>
     </main>
 
+    <footer>
+        <span>CENTRAL DE UTILIDADES</span>
+        <span>Projeto Integrador · Programação Web I · 2026</span>
+    </footer>
 
 </body>
 </html>
